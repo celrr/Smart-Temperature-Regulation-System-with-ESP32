@@ -1,0 +1,89 @@
+### ============================
+### ESTADO INICIAL
+### ============================
+
+### Ver estado del aire
+GET http://localhost:8080/api/esp32/estado
+
+
+
+
+### ============================
+### PRUEBAS AUTOMÁTICO
+### ============================
+
+### Medida fuera de rango -> debería ENCENDER (AUTO)
+POST http://localhost:8080/api/esp32/medidas
+Content-Type: application/json
+
+{
+  "temperatura": 30,
+  "humedad": 40
+}
+
+### Medida dentro del rango -> debería APAGAR (AUTO)
+POST http://localhost:8080/api/esp32/medidas
+Content-Type: application/json
+
+{
+  "temperatura": 24,
+  "humedad": 45
+}
+
+
+### ============================
+### CAMBIO A MODO MANUAL
+### ============================
+
+### Encender manualmente
+POST http://localhost:8080/api/esp32/manual/on
+
+### Mandar medida (NO debería hacer nada)
+POST http://localhost:8080/api/esp32/medidas
+Content-Type: application/json
+
+{
+  "temperatura": 35,
+  "humedad": 50
+}
+
+### Apagar manualmente
+POST http://localhost:8080/api/esp32/manual/off
+
+
+### ============================
+### VOLVER A AUTOMÁTICO
+### ============================
+
+### Volver a modo AUTO
+POST http://localhost:8080/api/esp32/manual/auto
+
+### Medida fuera de rango -> ENCENDER
+POST http://localhost:8080/api/esp32/medidas
+Content-Type: application/json
+
+{
+  "temperatura": 21,
+  "humedad": 38
+}
+
+### Medida dentro del rango -> APAGAR
+POST http://localhost:8080/api/esp32/medidas
+Content-Type: application/json
+
+{
+  "temperatura": 23,
+  "humedad": 42
+}
+
+### Presencia
+GET http://localhost:8080/api/esp32/presencia
+
+### Consultar el gasto acumulado de HOY (en Euros)
+GET http://localhost:8080/api/esp32/consumo/diario
+
+### Consultar el histórico de los últimos 30 días
+GET http://localhost:8080/api/esp32/consumo/historico
+
+### Consultar el gasto total mensual
+GET http://localhost:8080/api/esp32/consumo/mensual

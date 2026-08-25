@@ -1,0 +1,12 @@
+// ============================================================
+// config.h.example - plantilla
+// Copia este archivo como "config.h" (mismo directorio) y rellena
+// tus datos reales. config.h NUNCA se sube a Git (está en .gitignore).
+// ============================================================
+
+const char* ssid     = "TU_WIFI";
+const char* password = "TU_PASSWORD_WIFI";
+
+// IP local (o dominio) donde corre tu servidor Spring Boot.
+// Debe ser accesible desde la misma red que el ESP32.
+const char* serverUrl = "http://192.168.1.XX:8080";

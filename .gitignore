@@ -1,0 +1,10 @@
+# Archivos del sistema operativo
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Credenciales del ESP32 (WiFi, IP del servidor) - usa config.h.example como plantilla
+esp32/**/config.h
+
+# Compilados de Maven
+demo/target/
